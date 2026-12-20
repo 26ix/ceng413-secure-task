@@ -183,6 +183,7 @@ APP_HTML = """
       <div style="color:#94a3b8;font-size:13px;">Signed in as <b>{{ session['username'] }}</b> ({{ session['role'] }})</div>
     </div>
     <div>
+    <a href="/about" style="color: #38bdf8; text-decoration: none; margin-right: 16px;">About</a>
       <a href="{{ url_for('logout') }}">Logout</a>
     </div>
   </div>
@@ -422,7 +423,122 @@ def delete_task(task_id):
         conn.commit()
     return redirect(url_for("index"))
 
+TEAM_MEMBERS = [
+    {"name": "Ahmad Alrifai", "student_id": "220218312"},
+    {"name": "Shukri gamal", "student_id": "210218355"},
+    {"name": "Moustafa leila", "student_id": "210218353"},
+    {"name": "Feras Abu Alhasan", "student_id": "220218384" if False else "210218384"},
+]
 
+ABOUT_TEMPLATE = """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Team - SecureTask Manager</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            box-sizing: border-box;
+        }
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 32px;
+            width: 100%;
+            max-width: 720px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 {
+            margin: 0;
+            color: #38bdf8;
+            font-size: 1.5rem;
+        }
+        .subtitle {
+            color: #94a3b8;
+            font-size: 0.92rem;
+            margin-top: 6px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .member {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .member-name {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #f8fafc;
+            margin-bottom: 6px;
+        }
+        .member-id {
+            color: #38bdf8;
+            font-family: monospace;
+            font-size: 0.95rem;
+        }
+        .back-btn {
+            text-decoration: none;
+            background: #0284c7;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .back-btn:hover {
+            background: #0369a1;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <div>
+                <h1>👥 About Our Team</h1>
+                <div class="subtitle">CENG413 — SecureTask Manager Project</div>
+            </div>
+            <a class="back-btn" href="/">← Back to App</a>
+        </div>
+        <div class="grid">
+            {% for member in members %}
+            <div class="member">
+                <div class="member-name">{{ member.name }}</div>
+                <div class="member-id">ID: {{ member.student_id }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
+"""
+
+@app.route("/about")
+def about():
+    return render_template_string(ABOUT_TEMPLATE, members=TEAM_MEMBERS)
 if __name__ == "__main__":
     init_db()
     app.run(host="127.0.0.1", port=5000, debug=False)
