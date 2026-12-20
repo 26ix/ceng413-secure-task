@@ -79,17 +79,21 @@ def init_db():
         demo_user = os.environ.get("DEMO_USER", "member")
         demo_pass = os.environ.get("DEMO_PASS", "Member@12345")
 
-        existing = conn.execute("SELECT COUNT(*) AS c FROM users").fetchone()["c"]
-        if existing == 0:
-            conn.execute(
-                "INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)",
-                (admin_user, generate_password_hash(admin_pass), "admin"),
-            )
-            conn.execute(
-                "INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)",
-                (demo_user, generate_password_hash(demo_pass), "user"),
-            )
-        conn.commit()
+        conn.execute(
+            """
+            INSERT OR IGNORE INTO users (username, password_hash, role)
+            VALUES (?, ?, ?)
+            """,
+            (admin_user, generate_password_hash(admin_pass), "admin"),
+        )
+        conn.execute(
+            """
+            INSERT OR IGNORE INTO users (username, password_hash, role)
+            VALUES (?, ?, ?)
+            """,
+            (demo_user, generate_password_hash(demo_pass), "user"),
+        )
+        conn.commit()      
 
 try:
     init_db()
