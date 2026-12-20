@@ -34,6 +34,9 @@ def log_audit(conn, actor, action, details=""):
 
 
 def init_db():
+    db_dir = os.path.dirname(DB_NAME)
+    if db_dir:
+        os.makedirs(db_dir, exist_ok=True)
     with get_db_connection() as conn:
         conn.execute(
             """
@@ -71,7 +74,6 @@ def init_db():
             """
         )
 
-        # Seed demo accounts only if empty (override via env vars in prod)
         admin_user = os.environ.get("ADMIN_USER", "admin")
         admin_pass = os.environ.get("ADMIN_PASS", "Admin@12345")
         demo_user = os.environ.get("DEMO_USER", "member")
@@ -89,6 +91,10 @@ def init_db():
             )
         conn.commit()
 
+try:
+    init_db()
+except sqlite3.OperationalError:
+    pass
 
 def login_required(fn):
     @wraps(fn)
