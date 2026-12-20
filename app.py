@@ -553,6 +553,11 @@ def healthz():
 def readyz():
     return "ok", 200
 
+@app.errorhandler(Exception)
+def _all_err(e):
+    import traceback
+    return f"<pre>{traceback.format_exc()}</pre>", 500
+
 if __name__ == "__main__":
     init_db()
     app.run(host="127.0.0.1", port=5000, debug=False)
