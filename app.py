@@ -539,6 +539,14 @@ ABOUT_TEMPLATE = """
 @app.route("/about")
 def about():
     return render_template_string(ABOUT_TEMPLATE, members=TEAM_MEMBERS)
+@app.route("/healthz")
+def healthz():
+    return "ok", 200
+
+@app.route("/readyz")
+def readyz():
+    return "ok", 200
+
 if __name__ == "__main__":
     init_db()
     app.run(host="127.0.0.1", port=5000, debug=False)
